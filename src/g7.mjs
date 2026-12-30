@@ -1,0 +1,3 @@
+import { CH1 } from "./g7a.mjs"; import { CH2 } from "./g7b.mjs"; import { CH3 } from "./g7c.mjs";
+import { CHRONO, EXAM, SYNC, GAPS, FIXES, PATTERNS } from "./g7d.mjs";
+export const GUIDE = { g: 7, t: "Jahon tarixi · O'rta asrlar", sub: "V asr – XV asr · imtihonbop qisqartirilgan qo'llanma", lead: "Milliy sertifikat uchun 7-sinf Jahon tarixi: barcha mavzular xarita, chizma va jadvallar bilan, oxirgi imtihonlarda tushgan savollar tahlili.", cent: ["V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"], ch: [CH1, CH2, CH3], chrono: CHRONO, exam: EXAM, sync: SYNC, gaps: GAPS, fixes: FIXES, pat: PATTERNS };

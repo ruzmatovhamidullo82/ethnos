@@ -1,0 +1,148 @@
+
+
+<div id="intro" role="dialog" aria-label="Kirish">
+ <canvas id="ic"></canvas>
+ <div class="i-top"><button class="i-skip" id="iskip">O‘tkazib yuborish</button></div>
+ <div class="i-year" id="iyear" aria-hidden="true"></div>
+ <div class="i-txt" id="itxt" aria-live="polite"></div>
+ <button class="i-go" id="igo" tabindex="-1">Sayohatni boshlash</button>
+</div>
+<header class="top"><div class="wrap">
+ <button class="brand" data-go="home" aria-label="Bosh sahifa"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="logo"><circle cx="16" cy="16" r="13.2" stroke-width="1.8"/><ellipse cx="16" cy="16" rx="6" ry="13.2" stroke-width="1" opacity=".4"/><path d="M11.5 9v14M11.5 9h9.5M11.5 16h7.5M11.5 23h9.5"/><circle cx="22.6" cy="16" r="1.7" fill="var(--gold)" stroke="none"/></svg>Ethnos</button>
+ <nav class="nav" aria-label="Bo‘limlar">
+  <button data-go="home"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>Bosh sahifa</span></button><button data-go="map"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Xarita</span></button><button data-go="guide"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M9 8h7"/></svg><span>Qo‘llanmalar</span></button><button data-go="quiz"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8.5 9 1.5 1.5L13 7.5M8.5 15l1.5 1.5L13 13.5M15 9h1M15 15h1"/></svg><span>Quiz</span></button>
+ </nav>
+ <button class="ibtn" id="theme" aria-label="Yorug‘/qorong‘i rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+
+
+<main class="wrap">
+<!-- BOSH SAHIFA -->
+<section class="view" id="v-home">
+ <div class="hero">
+  <div>
+   <span class="eyebrow">Interaktiv jahon tarixi</span>
+   <h1 data-k="hero">Tarixni <em>xaritada</em> ko‘ring, o‘ynab o‘rganing</h1>
+   <p class="lead">Besh ming yillik voqealar, davrlar kesimidagi xaritalar, Ipak yo‘li va to‘rtta o‘yin. Barcha ma’lumotlar ochiq manbalarga tayanadi.</p>
+   <form class="search" id="hs" role="search"><input id="hq" placeholder="Voqea qidiring: Temur, Konstantinopol, 1492…" aria-label="Qidiruv"><button class="btn" type="submit">Qidirish</button></form>
+  </div>
+  <div class="hmap"><svg class="map" id="hm" viewBox="0 0 1000 394.44" role="img" aria-label="Dunyo xaritasi va tarixiy voqealar nuqtalari"><rect class="sea" width="1000" height="394.44"/><g id="hc"></g><g id="hk"></g></svg></div>
+ </div>
+ <div class="stats" id="stats"></div>
+ <div class="two">
+  <div class="card"><span class="eyebrow">Kun voqeasi</span><div id="dayev"></div></div>
+  <div class="card"><span class="eyebrow">Davrlar tasmasi</span><h3 style="font-size:22px;margin-top:6px">Insoniyat tarixi bir qarashda</h3><div class="strip" id="strip"></div><p class="note" id="striplab"></p><div class="row"><button class="btn ghost" id="rnd">Tasodifiy voqea</button><button class="btn ghost" data-go="era">Davrlarni ko‘rish</button></div></div>
+ </div>
+ <div class="feat" id="feat"></div>
+
+ <section class="look" id="look" aria-labelledby="lkh">
+  <div class="lk-head"><span class="eyebrow">Sozlamalar</span><h2 id="lkh" class="h2">Sizning ko‘rinishingiz</h2><p class="lead">Ethnos rangini o‘zingizga moslang: sayohat palitrasini tanlang yoki o‘zingiz aralashtiring.</p></div>
+  <div class="lk-grid">
+   <div class="lk-prev" id="lkp" aria-hidden="true">
+    <div class="lkp-bar"><i></i><i></i><i></i></div>
+    <svg viewBox="0 0 220 110" class="lkp-map"><rect width="220" height="110" class="lkp-sea"/><path class="lkp-land" d="M18 62c10-22 34-30 52-22s16 20 32 22 30-10 44-2 18 22 6 32-40 12-62 6-34 8-52 0-30-12-20-36z"/><path class="lkp-route" d="M40 70C70 30 120 90 190 44"/><circle class="lkp-dot" cx="40" cy="70" r="5"/><circle class="lkp-dot" cx="110" cy="62" r="5"/><circle class="lkp-dot" cx="190" cy="44" r="5"/></svg>
+    <div class="lkp-row"><span class="lkp-chip">Ipak yo‘li</span><span class="lkp-chip lkp-chip2">1492</span></div>
+    <div class="lkp-prog"><b></b></div>
+    <span class="lkp-btn">Davom etish</span>
+   </div>
+   <div class="lk-ctl">
+    <div class="lk-blk"><div class="lk-lab"><b>1</b><div><h3>Asosiy rang</h3><p>Tugmalar, tanlangan bo‘limlar, xarita nuqtalari va yo‘llar</p></div></div><div class="lk-sw" id="lka" role="radiogroup" aria-label="Asosiy rang"></div></div>
+    <div class="lk-blk"><div class="lk-lab"><b>2</b><div><h3>Sahifa foni</h3><p>Kartalar ortidagi fon (yorug‘ rejimda)</p></div></div><div class="lk-sw" id="lkb" role="radiogroup" aria-label="Sahifa foni"></div></div>
+   </div>
+  </div>
+  <div class="lk-pre"><span class="lk-ptl">Sayohat palitralari</span><div id="lkpre"></div></div>
+  <div class="lk-act"><button class="btn" id="lksave" disabled>Ranglarni saqlash</button><button class="btn ghost" id="lkreset">Asl holatiga qaytarish</button><span class="note" id="lkmsg" role="status"></span></div>
+ </section>
+</section>
+
+<!-- XARITA -->
+<section class="view" id="v-map">
+ <span class="eyebrow">Interaktiv xarita</span>
+ <h2 class="h2">Davrlar kesimidagi dunyo</h2>
+ <p class="lead">Slayderni suring yoki «Boshlash»ni bosing: siyosiy birliklar rangi o‘zgaradi. Mamlakatni bosing, voqea nuqtasini bosing, xaritani yaqinlashtiring.</p>
+ <div class="maplay">
+  <div>
+   <div class="mapcard"><svg class="map" id="map" viewBox="0 0 1000 394.44" role="img" aria-label="Interaktiv tarixiy xarita"><rect class="sea" width="1000" height="394.44"/><g class="vp" id="vp"><g id="cty"></g><g id="silk"></g><g id="mk"></g></g></svg>
+    <div class="badge" id="badge"></div>
+    <div class="zoom"><button id="zin" aria-label="Yaqinlashtirish">+</button><button id="zout" aria-label="Uzoqlashtirish">−</button><button id="zrs" aria-label="Asl holat">⌂</button></div></div>
+   <div class="ctrl"><button class="btn" id="play">Boshlash</button><input type="range" id="sl" min="0" max="6" step="1" value="0" aria-label="Davr"><div class="tg"><button class="chip" id="tsilk" aria-pressed="false">Ipak yo‘li</button><button class="chip" id="tall" aria-pressed="false">Barcha voqealar</button></div></div>
+   <div class="ticks" id="ticks"></div>
+  </div>
+  <div>
+   <div class="card" id="mi"></div>
+   <div class="card" style="margin-top:14px"><b>Siyosiy birliklar</b><ul class="legend" id="legend"></ul><p class="note">Chegaralar taxminiy: tarixiy davlatlar zamonaviy mamlakatlar shakli bo‘yicha bo‘yalgan. Aniq tarixiy chegaralar uchun ixtisoslashgan atlaslarga murojaat qiling.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- VAQT CHIZIQLARI -->
+<section class="view" id="v-tl">
+ <span class="eyebrow">Vaqt chiziqlari</span>
+ <h2 class="h2">Hududlar bo‘yicha yonma-yon</h2>
+ <p class="lead">Yevropada, Yaqin Sharqda va Osiyoda bir vaqtda nima bo‘lganini taqqoslang. Kattalashtirish tugmalaridan va yon tomonga surishdan foydalaning.</p>
+ <div class="chips" id="tlch"></div>
+ <div class="ctrl" style="margin:0 0 8px"><button class="chip" id="tlm">− Kichraytirish</button><button class="chip" id="tlp">+ Kattalashtirish</button></div>
+ <div class="tlbox" id="tlbox"></div>
+</section>
+
+<!-- DAVRLAR -->
+<section class="view" id="v-era">
+ <span class="eyebrow">Davrlashtirish</span>
+ <h2 class="h2">To‘rt buyuk davr</h2>
+ <p class="lead">Jahon tarixi odatda to‘rtta davrga bo‘linadi. Har bir davr uchun muhim voqealar va xaritadagi manzara.</p>
+ <div class="eras" id="eras"></div>
+</section>
+
+<!-- ENSIKLOPEDIYA -->
+<section class="view" id="v-enc">
+ <span class="eyebrow">Ensiklopediya</span>
+ <h2 class="h2">Voqealar katalogi</h2>
+ <p class="lead">Qidiring, hudud va turi bo‘yicha saralang. Har bir voqea uchun qisqa izoh, xaritadagi o‘rni va Wikipedia havolasi mavjud.</p>
+ <div style="margin-top:16px"><input class="field" id="eq" placeholder="Qidiruv…" aria-label="Voqealarni qidirish"></div>
+ <div class="chips" id="ech"></div>
+ <div class="chips" id="ecc"></div>
+ <p class="note" id="ecount"></p>
+ <div class="grid" id="egrid"></div>
+</section>
+
+<!-- IMTIHON -->
+<section class="view" id="v-study">
+ <span class="eyebrow">Imtihon</span>
+ <h2 class="h2">Imtihonga tayyorgarlik markazi</h2>
+ <p class="lead">Jahon tarixi va O‘zbekiston tarixi bo‘yicha asosiy mavzular: qisqa mazmun, sanalar, atamalar, shaxslar va savol-javoblar. Barcha manbalar shu yerda.</p>
+ <div id="sa" style="margin-top:20px"></div>
+</section>
+
+<!-- TESTLAR -->
+<section class="view" id="v-quiz">
+ <span class="eyebrow">Testlar</span>
+ <h2 class="h2">Bilimingizni sinang</h2>
+ <p class="lead">Mavzu va savollar sonini tanlang. Har bir javobdan keyin izoh va manba ko‘rsatiladi, yakunda xatolar tahlili beriladi.</p>
+ <div id="mkx" class="mk"></div>
+ <div id="qa" style="margin-top:20px"></div>
+</section>
+
+<!-- O'YINLAR -->
+<section class="view" id="v-play">
+ <span class="eyebrow">O‘yinlar</span>
+ <h2 class="h2">O‘ynab o‘rganing</h2>
+ <p class="lead">To‘rtta o‘yin: xronologiya, xaritada joyni topish, sana viktorinasi va xotira kartochkalari. Eng yaxshi natijalar shu qurilmada saqlanadi.</p>
+ <div id="gl" class="games"></div>
+ <div id="ga" hidden></div>
+</section>
+
+<!-- QO'LLANMALAR -->
+<section class="view" id="v-guide">
+ <span class="eyebrow">Qo‘llanmalar</span>
+ <h2 class="h2">Sinflar bo‘yicha qo‘llanmalar</h2>
+ <p class="lead">Darslik mavzulari xarita, chizma va jadvallar bilan. Jahon tarixi (6–11-sinf) va O‘zbekiston tarixi (7–10-sinf) alohida bo‘limlarda; qolgan sinflar keyin qo‘shiladi.</p>
+ <div id="gdx"></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">Ethnos · ochiq manbalar asosida tayyorlangan o‘quv loyihasi. Xarita chegaralari taxminiy. <button class="lnk" id="replay">Kirish animatsiyasini qayta ko‘rish</button></div></footer>
+
+<div id="tt"></div>
+<div class="dbg" id="dbg"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-label="Voqea ma’lumoti" aria-hidden="true"></aside>
+
