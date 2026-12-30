@@ -4,3 +4,6 @@ src/tarix-atlasi.html
 src/chk.js
 tests/*.png
 src/*.png
+/*.png
+!/icon-192.png
+!/icon-512.png
