@@ -50,7 +50,7 @@ const need = new Set();
 for (const sn of SNAPS) { need.add(sn.k); need.add(sn.s); for (const p of sn.p) { need.add(p.n); if (p.note) need.add(p.note); } }
 for (const e of ERAS) { need.add(e.n); need.add(e.d); }
 for (const p of SILK.pts) need.add(p[0]);
-const js = fs.readFileSync("p.js", "utf8").replace("/*GUIDE*/", () => fs.readFileSync("pg.js", "utf8"));
+const js = fs.readFileSync("p.js", "utf8").replace("/*GUIDE*/", () => fs.readFileSync("pg.js", "utf8") + "\n" + fs.readFileSync("features.js", "utf8"));
 for (const m of js.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)) need.add(m[1]);
 for (const m of js.matchAll(/\[\s*'([^']+)'\s*,\s*'([^']+)'\s*,\s*\(\)=>|\['(?:order|map|quiz|mem)','([^']+)','([^']+)'/g)) { for (const x of m.slice(1)) if (x && /[A-Za-z]/.test(x) && x.length > 3) need.add(x); }
 for (const m of js.matchAll(/ILINES=\[([^\]]+)\]/g)) for (const x of m[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)) need.add(x[1]);
@@ -77,7 +77,7 @@ fs.writeFileSync("chk.js", jsOut);
 // Production page for Vercel (repo root)
 {
   const headNoTitle = head.replace(/<title>[\s\S]*?<\/title>/, "").replace(/<meta name="claude:[^>]*>\n?/g, "");
-  const page = `<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ethnos — World History Atlas</title><meta name="description" content="Ethnos — interaktiv tarix atlasi: xaritalar, vaqt chiziqlari, qo‘llanmalar, testlar va Milliy sertifikat mock imtihonlari.">${headNoTitle}</head><body><style>${css}</style>${body}<script>${jsOut}</script></body></html>`;
+  const page = `<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ethnos — World History Atlas</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0f3d44"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="description" content="Ethnos — interaktiv tarix atlasi: xaritalar, vaqt chiziqlari, qo‘llanmalar, testlar va Milliy sertifikat mock imtihonlari.">${headNoTitle}</head><body><style>${css}</style>${body}<script>${jsOut}</script><script defer src="/_vercel/insights/script.js"></script></body></html>`;
   fs.writeFileSync("../index.html", page);
   console.log("index.html KB", (page.length / 1024).toFixed(0));
 }

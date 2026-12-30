@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        working-directory: src
+        run: npm ci && npm i --no-save playwright@1.49.1
+      - name: Build
+        working-directory: src
+        run: npm run build
+      - name: index.html is up to date with src/
+        run: git diff --exit-code index.html || (echo "Run 'cd src && npm run build' and commit index.html" && exit 1)
+      - name: Browser tests
+        run: |
+          cd src && npx playwright install --with-deps chromium && cd ..
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          export NODE_PATH=$PWD/src/node_modules
+          node tests/smoke.cjs
+          node tests/features.cjs
+          node tests/t17.cjs

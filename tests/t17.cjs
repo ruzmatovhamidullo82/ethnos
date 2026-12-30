@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1100,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&!/font|net::/i.test(m.text())&&errs.push(m.text()));
-await p.addInitScript(()=>{try{sessionStorage.setItem('ta_intro','1')}catch(e){}});
+await p.addInitScript(()=>{try{sessionStorage.setItem('ta_intro','1');localStorage.setItem('ta_onb','1')}catch(e){}});
 await p.goto('file://'+require('path').resolve(__dirname,'../src/test.html'));await p.waitForTimeout(400);
 await p.click('.nav [data-go=guide]');
 await p.click('[data-gs=u]');

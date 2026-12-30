@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');const path=require('path');
 (async()=>{const b=await chromium.launch();
 for(const [w,h,n] of [[390,844,'m'],[1280,800,'d']]){const p=await b.newPage({viewport:{width:w,height:h}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.addInitScript(()=>{try{sessionStorage.setItem('ta_intro','1')}catch(e){}});
+await p.addInitScript(()=>{try{sessionStorage.setItem('ta_intro','1');localStorage.setItem('ta_onb','1')}catch(e){}});
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));await p.waitForTimeout(600);
 await p.click('.nav [data-go=map]');await p.waitForTimeout(400);
 await p.click('#zfs');await p.waitForTimeout(500);
