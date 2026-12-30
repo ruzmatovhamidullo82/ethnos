@@ -320,3 +320,24 @@
 }
 @media(prefers-reduced-motion:reduce){.nav button,.nav button span{transition:none}.nav .ni{animation:none!important}}
 @media(max-width:640px){.gtb td:empty{display:none}.gtb tr:not(:has(th,td:not(:empty)))~*{}}
+
+/* ---- To'liq ekran xarita ---- */
+.zoom .zfs{display:grid;place-items:center}
+body.mapfs{overflow:hidden}
+body.mapfs .maplay>div:first-child{position:fixed;inset:0;z-index:300;background:var(--sea);display:flex;flex-direction:column;margin:0;padding:0;width:100vw;height:100vh;height:100dvh}
+.maplay>div:first-child:fullscreen{background:var(--sea)}
+body.mapfs .mapcard{flex:1;min-height:0;border-radius:0;border:0;box-shadow:none}
+body.mapfs svg.map{width:100%;height:100%}
+body.mapfs .zoom{top:calc(12px + env(safe-area-inset-top));right:12px}
+body.mapfs .zoom button{width:44px;height:44px;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+body.mapfs .zoom .zfs{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.mapfs .ctrl{position:absolute;left:12px;right:72px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.18);flex-wrap:wrap}
+body.mapfs .ticks{display:none}
+body.mapfs .badge{top:calc(12px + env(safe-area-inset-top));left:12px}
+#mi.fsinfo{display:none}
+#mi.fsinfo.show{display:block;position:absolute;z-index:5;left:12px;top:calc(64px + env(safe-area-inset-top));width:min(360px,calc(100vw - 88px));max-height:min(46vh,420px);overflow:auto;margin:0;box-shadow:0 12px 32px rgba(0,0,0,.22);animation:fsin .2s ease-out}
+#mi .fsx{float:right;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surf2);font-size:18px;line-height:1;margin:-4px -4px 6px 8px}
+#mi:not(.fsinfo) .fsx{display:none}
+body.mapfs .dr{z-index:420}body.mapfs #dbg{z-index:410}body.mapfs #tt{z-index:430}
+body.mapfs .nav{display:none!important}
+@keyframes fsin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}

@@ -559,6 +559,27 @@ svg.map{display:block;width:100%;height:auto;touch-action:none;user-select:none;
 }
 @media(prefers-reduced-motion:reduce){.nav button,.nav button span{transition:none}.nav .ni{animation:none!important}}
 @media(max-width:640px){.gtb td:empty{display:none}.gtb tr:not(:has(th,td:not(:empty)))~*{}}
+
+/* ---- To'liq ekran xarita ---- */
+.zoom .zfs{display:grid;place-items:center}
+body.mapfs{overflow:hidden}
+body.mapfs .maplay>div:first-child{position:fixed;inset:0;z-index:300;background:var(--sea);display:flex;flex-direction:column;margin:0;padding:0;width:100vw;height:100vh;height:100dvh}
+.maplay>div:first-child:fullscreen{background:var(--sea)}
+body.mapfs .mapcard{flex:1;min-height:0;border-radius:0;border:0;box-shadow:none}
+body.mapfs svg.map{width:100%;height:100%}
+body.mapfs .zoom{top:calc(12px + env(safe-area-inset-top));right:12px}
+body.mapfs .zoom button{width:44px;height:44px;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+body.mapfs .zoom .zfs{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.mapfs .ctrl{position:absolute;left:12px;right:72px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.18);flex-wrap:wrap}
+body.mapfs .ticks{display:none}
+body.mapfs .badge{top:calc(12px + env(safe-area-inset-top));left:12px}
+#mi.fsinfo{display:none}
+#mi.fsinfo.show{display:block;position:absolute;z-index:5;left:12px;top:calc(64px + env(safe-area-inset-top));width:min(360px,calc(100vw - 88px));max-height:min(46vh,420px);overflow:auto;margin:0;box-shadow:0 12px 32px rgba(0,0,0,.22);animation:fsin .2s ease-out}
+#mi .fsx{float:right;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surf2);font-size:18px;line-height:1;margin:-4px -4px 6px 8px}
+#mi:not(.fsinfo) .fsx{display:none}
+body.mapfs .dr{z-index:420}body.mapfs #dbg{z-index:410}body.mapfs #tt{z-index:430}
+body.mapfs .nav{display:none!important}
+@keyframes fsin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 </style>
 
 <div id="intro" role="dialog" aria-label="Kirish">
@@ -813,7 +834,7 @@ function go(v){
  const GRP={map:'map',tl:'map',era:'map',guide:'guide',enc:'guide',quiz:'quiz',study:'quiz',play:'quiz',home:'home'};
  $$('.nav button[data-go]').forEach(b=>b.getAttribute('data-go')===GRP[v]?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  $$('.gtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===v));
- closeDr();stopPlay();if(typeof gStop==='function')gStop();
+ if(v!=='map'&&document.body.classList.contains('mapfs'))fsSet(false);closeDr();stopPlay();if(typeof gStop==='function')gStop();
  if(v==='map'){mapSize();applySnap(cur)}
  if(v==='tl')tlRender();
  if(v==='enc')encSync();
@@ -845,17 +866,48 @@ $('#cty').innerHTML=ctyHTML();
 const paths=$$('#cty path');
 let cur=0,K=1,TX=0,TY=0,showAll=false,showSilk=false,timer=null;
 const svg=$('#map'),vp=$('#vp');
-const clampV=()=>{K=Math.min(14,Math.max(1,K));TX=Math.min(0,Math.max(W-W*K,TX));TY=Math.min(0,Math.max(H-H*K,TY))};
+let VH=H;const kMin=()=>Math.max(1,VH/H);
+const clampV=()=>{K=Math.min(14,Math.max(kMin(),K));TX=Math.min(0,Math.max(W-W*K,TX));TY=Math.min(0,Math.max(VH-H*K,TY))};
 function paint(anim){vp.classList.toggle('anim',!!anim&&!RM);clampV();vp.style.transform=`translate(${TX}px,${TY}px) scale(${K})`;scaleMarks()}
 function scaleMarks(){const r=svg.getBoundingClientRect();if(!r.width)return;const sc=(W/r.width)/K;$$('#map .sc').forEach(g=>g.setAttribute('transform','scale('+sc+')'))}
 function mapSize(){const r=svg.getBoundingClientRect();if(r.width&&r.width<700&&K===1&&!mapSize.d){mapSize.d=1;K=1.9;TX=-W*.52*K+W/2;TY=-H*.36*K+H/2}paint(false)}
 addEventListener('resize',scaleMarks);
-function zoomAt(sx,sy,f,anim){const k2=Math.min(14,Math.max(1,K*f));if(k2===K)return;TX=sx-(sx-TX)*(k2/K);TY=sy-(sy-TY)*(k2/K);K=k2;paint(anim)}
-function zoomTo(x,y,k){K=k;TX=W/2-x*k;TY=H/2-y*k;paint(true)}
-$('#zin').onclick=()=>zoomAt(W/2,H/2,1.7,true);$('#zout').onclick=()=>zoomAt(W/2,H/2,1/1.7,true);
-$('#zrs').onclick=()=>{K=1;TX=TY=0;mapSize.d=0;paint(true);if(svg.getBoundingClientRect().width<700)setTimeout(mapSize,0)};
-const toU=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+function zoomAt(sx,sy,f,anim){const k2=Math.min(14,Math.max(kMin(),K*f));if(k2===K)return;TX=sx-(sx-TX)*(k2/K);TY=sy-(sy-TY)*(k2/K);K=k2;paint(anim)}
+function zoomTo(x,y,k){K=Math.max(k,kMin());TX=W/2-x*K;TY=VH/2-y*K;paint(true)}
+$('#zin').onclick=()=>zoomAt(W/2,VH/2,1.7,true);$('#zout').onclick=()=>zoomAt(W/2,VH/2,1/1.7,true);
+$('#zrs').onclick=()=>{if(document.body.classList.contains('mapfs')){fsFit(true);return}K=1;TX=TY=0;mapSize.d=0;paint(true);if(svg.getBoundingClientRect().width<700)setTimeout(mapSize,0)};
+const toU=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*VH]};
 svg.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=toU(e);zoomAt(x,y,Math.exp(-e.deltaY*.0018),false)},{passive:false});
+
+/* ---------- To'liq ekran xarita ---------- */
+const mapWrap=$('.maplay>div'),miCard=$('#mi'),miHome=miCard.parentNode,miNext=miCard.nextSibling;
+function fsFit(anim){const r=svg.getBoundingClientRect();if(!r.width)return;VH=W*r.height/r.width;svg.setAttribute('viewBox',`0 0 ${W} ${VH.toFixed(2)}`);$('#map .sea').setAttribute('height',Math.max(H,VH));const k=kMin()*(VH/H>1.05?1:1.15);K=k;TX=W/2-W*.6*K;TY=VH/2-H*.42*K;paint(!!anim)}
+function fsSet(on){
+ const b=document.body;if(on===b.classList.contains('mapfs'))return;
+ b.classList.toggle('mapfs',on);$('#zfs').setAttribute('aria-pressed',on);$('#zfs').innerHTML=on?FS_OUT:FS_IN;$('#zfs').setAttribute('aria-label',on?'To‘liq ekrandan chiqish':'To‘liq ekran');
+ if(on){mapWrap.appendChild(miCard);miCard.classList.add('fsinfo');miCard.classList.remove('show');
+  try{const rq=mapWrap.requestFullscreen||mapWrap.webkitRequestFullscreen;if(rq)rq.call(mapWrap).catch&&rq.call(mapWrap).catch(()=>{})}catch(e){}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fsFit(false)))}
+ else{miCard.classList.remove('fsinfo','show');miHome.insertBefore(miCard,miNext);
+  try{const fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+  VH=H;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);$('#map .sea').setAttribute('height',H);K=1;TX=TY=0;mapSize.d=0;requestAnimationFrame(()=>{paint(false);mapSize()})}
+}
+const FS_IN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const FS_OUT='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+{const z=$('.zoom');const bt=document.createElement('button');bt.id='zfs';bt.className='zfs';bt.setAttribute('aria-label','To‘liq ekran');bt.setAttribute('aria-pressed','false');bt.innerHTML=FS_IN;z.insertBefore(bt,z.firstChild);bt.onclick=()=>fsSet(!document.body.classList.contains('mapfs'));
+ const x=document.createElement('button');x.className='fsx';x.setAttribute('aria-label','Yopish');x.innerHTML='×';x.onclick=()=>miCard.classList.remove('show');miCard.before?0:0;
+ miCard.addEventListener('click',e=>{if(e.target.closest('.fsx'))miCard.classList.remove('show')});
+ window.__fsx=x;}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('mapfs'))fsSet(false)});
+document.addEventListener('webkitfullscreenchange',()=>{if(!document.webkitFullscreenElement&&document.body.classList.contains('mapfs'))fsSet(false)});
+addEventListener('resize',()=>{if(document.body.classList.contains('mapfs'))requestAnimationFrame(()=>fsFit(false))});
+document.addEventListener('keydown',e=>{if(view!=='map'||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;
+ const st=60/K;
+ if(e.key==='Escape'&&document.body.classList.contains('mapfs')&&!$('#dr').classList.contains('on'))fsSet(false);
+ else if(e.key==='f'||e.key==='F')fsSet(!document.body.classList.contains('mapfs'));
+ else if(e.key==='+'||e.key==='=')zoomAt(W/2,VH/2,1.4,true);else if(e.key==='-'||e.key==='_')zoomAt(W/2,VH/2,1/1.4,true);
+ else if(e.key==='ArrowLeft'){TX+=60;paint(true)}else if(e.key==='ArrowRight'){TX-=60;paint(true)}else if(e.key==='ArrowUp'){TY+=60;paint(true)}else if(e.key==='ArrowDown'){TY-=60;paint(true)}else return;e.preventDefault()});
+svg.addEventListener('dblclick',e=>{const[x,y]=toU(e);zoomAt(x,y,e.shiftKey?1/1.8:1.8,true)});
 const ptrs=new Map();let moved=0,pd=0;
 svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(ptrs.size===2){const[a,b]=[...ptrs.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
 addEventListener('pointermove',e=>{
@@ -872,7 +924,7 @@ let ttT;function hideTT(){const x=$('#tt');if(x)x.style.opacity=0}
 function showTT(h){const x=$('#tt');x.textContent=h;x.style.opacity=1;clearTimeout(ttT);if(matchMedia('(hover:none)').matches)ttT=setTimeout(hideTT,2200)}
 addEventListener('scroll',hideTT,{passive:true});addEventListener('touchmove',hideTT,{passive:true});addEventListener('wheel',hideTT,{passive:true});
 let selEl=null,selMk=null,selCi=null;
-function mapClick(el){
+function mapClick(el){if(document.body.classList.contains('mapfs'))setTimeout(()=>{if(miCard.innerHTML.trim()){if(!miCard.querySelector('.fsx'))miCard.prepend(window.__fsx);miCard.classList.add('show')}},0);
  if(!el)return;
  const m=el.closest&&el.closest('.mkr');
  if(m&&svg.contains(m)){openEv(+m.dataset.e);return}
